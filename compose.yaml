@@ -1,0 +1,53 @@
+﻿
+
+services:
+  server_db:
+    image: mysql:8.0
+    container_name: server_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: genesysjp
+      MYSQL_DATABASE: server_db
+    ports:
+      - 3307:3306
+    volumes:
+      - server_db:/var/lib/mysql
+    networks:
+      - dbnet
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  
+  
+  client_db:
+    image: mysql:8.0
+    container_name: client_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: genesysjp
+      MYSQL_DATABASE: client_db
+    ports:
+      - 3308:3306
+    volumes:
+      - client_db:/var/lib/mysql
+    networks:
+      - dbnet
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  server_db:
+  client_db:
+
+networks:
+  dbnet:
+    driver: bridge
+    
+    
+    
